@@ -1,0 +1,61 @@
+public class Cofre
+{
+    private string _dono;
+    private string _senha;
+    private bool _estaAberto;
+    private int _tentativas;
+
+    public string Dono
+    {
+        get => _dono;
+        set => _dono = value;
+    }
+
+    public bool EstaAberto => _estaAberto;
+
+    public Cofre(string dono, string senha)
+    {
+        _dono = dono;
+        _senha = senha;
+        _estaAberto = false;
+        _tentativas = 0;
+    }
+
+    public string Abrir(string senhaInformada)
+    {
+        if (_tentativas >= 3)
+            return "Cofre Bloqueado";
+
+        if (senhaInformada == _senha)
+        {
+            _estaAberto = true;
+            _tentativas = 0;
+            return "Cofre aberto com sucesso";
+        }
+        else
+        {
+            _tentativas++;
+            return "Senha incorreta";
+        }
+    }
+
+    public void Fechar()
+    {
+        _estaAberto = false;
+    }
+
+    public bool AlterarSenha(string senhaAntiga, string novaSenha)
+    {
+        if (_estaAberto && senhaAntiga == _senha)
+        {
+            _senha = novaSenha;
+            return true;
+        }
+        return false;
+    }
+
+    public override string ToString()
+    {
+        return $"Dono: {_dono}, Aberto: {_estaAberto}, Tentativas: {_tentativas}";
+    }
+}
